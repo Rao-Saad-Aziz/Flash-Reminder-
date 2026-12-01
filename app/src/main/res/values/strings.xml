@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FlashRemind</string>
+    <string name="app_tagline">Flashing reminders on top of any app</string>
+    <string name="add_reminder_title">Add a Reminder</string>
+    <string name="add_reminder_subtitle">Set name, date, time, flash color &amp; beep sound</string>
+    <string name="section_upcoming">Upcoming Reminders</string>
+    <string name="section_history">Previously Set (History)</string>
+    <string name="empty_state_title">No reminders yet</string>
+    <string name="empty_state_desc">Tap "Add a Reminder" above to create your first flashing reminder.</string>
+
+    <string name="permission_banner_title">Enable On-Top Alerts</string>
+    <string name="permission_overlay_desc">Allow "Display over other apps" so reminders flash on top of every app.</string>
+    <string name="permission_notif_desc">Allow notifications for alarm delivery on Android 13+.</string>
+    <string name="permission_alarm_desc">Allow exact alarms so reminders ring right on time.</string>
+    <string name="grant_btn">Enable</string>
+
+    <string name="edit_reminder">Edit Reminder</string>
+    <string name="new_reminder">Add a Reminder</string>
+    <string name="label_name">Reminder Name</string>
+    <string name="hint_name">e.g. Take Medicine, Call Mom, Meeting</string>
+    <string name="label_date_time">Date &amp; Time</string>
+    <string name="quick_10m">In 10 min</string>
+    <string name="quick_today">Today</string>
+    <string name="quick_tomorrow">Tomorrow</string>
+    <string name="label_flash_color">Flash Color</string>
+    <string name="preview_flash">Preview Flash</string>
+    <string name="label_beep_sound">Beep / Notification Sound</string>
+    <string name="choose_sound">Change Sound</string>
+    <string name="label_vibrate">Vibrate with beep</string>
+    <string name="save_reminder">Save &amp; Turn On Reminder</string>
+
+    <string name="alert_badge">REMINDER</string>
+    <string name="dismiss_btn">DISMISS</string>
+    <string name="snooze_btn">SNOOZE 5 MIN</string>
+    <string name="notif_channel_name">Reminder Alarms</string>
+    <string name="notif_channel_desc">Full-screen flashing reminder alerts and beeps</string>
+</resources>

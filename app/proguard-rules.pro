@@ -1,0 +1,2 @@
+-keep class com.flashremind.app.** { *; }
+-dontwarn kotlin.**
