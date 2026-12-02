@@ -1,4 +1,6 @@
 *.apk
+!FlashRemind-*.apk
+FlashRemind-1.0.0.apk
 *.iml
 .gradle
 /local.properties

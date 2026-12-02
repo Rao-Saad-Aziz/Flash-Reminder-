@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark status-bar icons on the light page background (API 23+ only). -->
+    <!-- White status-bar icons: the app bar is always a deep navy gradient. -->
     <style name="AppTheme" parent="AppTheme.Base">
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

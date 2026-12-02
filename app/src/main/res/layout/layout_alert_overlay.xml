@@ -5,37 +5,50 @@
     android:layout_height="match_parent"
     android:background="#EF4444"
     android:clickable="true"
-    android:focusable="true"
-    android:padding="24dp">
+    android:focusable="true">
 
     <LinearLayout
         android:id="@+id/alert_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:layout_margin="8dp"
         android:background="@drawable/bg_alert_card"
+        android:elevation="20dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="28dp">
+        android:padding="26dp">
 
-        <ImageView
-            android:id="@+id/alert_bell_icon"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:background="@drawable/bg_alert_badge"
-            android:contentDescription="@string/alert_badge"
-            android:padding="14dp"
-            android:src="@drawable/ic_bell" />
+        <FrameLayout
+            android:layout_width="96dp"
+            android:layout_height="96dp">
+
+            <View
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_alert_ring" />
+
+            <ImageView
+                android:id="@+id/alert_bell_icon"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_alert_badge"
+                android:contentDescription="@string/alert_badge"
+                android:padding="15dp"
+                android:src="@drawable/ic_bell" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/alert_badge_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:letterSpacing="0.14"
+            android:layout_marginTop="18dp"
+            android:letterSpacing="0.2"
             android:text="@string/alert_badge"
             android:textColor="#FACC15"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
@@ -44,9 +57,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:gravity="center"
+            android:lineSpacingExtra="2dp"
             android:maxLines="4"
             android:textColor="#FFFFFF"
-            android:textSize="26sp"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
         <TextView
@@ -54,14 +68,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:textColor="#D1D5DB"
-            android:textSize="16sp" />
+            android:textColor="#CBD5E1"
+            android:textSize="15sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="24dp"
+            android:background="#26FFFFFF" />
 
         <Button
             android:id="@+id/btn_dismiss_alert"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="22dp"
             android:background="@drawable/bg_dismiss_btn"
             android:text="@string/dismiss_btn"
             android:textColor="#111827"
@@ -72,7 +92,7 @@
             android:id="@+id/btn_snooze_alert"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:background="@drawable/bg_snooze_btn"
             android:text="@string/snooze_btn"
             android:textColor="#FFFFFF"

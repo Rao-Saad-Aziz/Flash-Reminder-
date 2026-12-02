@@ -2,33 +2,42 @@
 <resources>
     <string name="app_name">FlashRemind</string>
     <string name="app_tagline">Flashing reminders on top of any app</string>
-    <string name="add_reminder_title">Add a Reminder</string>
-    <string name="add_reminder_subtitle">Set name, date, time, flash color &amp; beep sound</string>
-    <string name="section_upcoming">Upcoming Reminders</string>
-    <string name="section_history">Previously Set (History)</string>
-    <string name="empty_state_title">No reminders yet</string>
-    <string name="empty_state_desc">Tap "Add a Reminder" above to create your first flashing reminder.</string>
+    <string name="appbar_kicker">ON-TOP ALERTS</string>
+    <string name="add_reminder_title">Create a reminder</string>
+    <string name="add_reminder_subtitle">Flash + sound on top of any app</string>
+    <string name="section_upcoming">Upcoming</string>
+    <string name="section_history">History</string>
+    <string name="empty_state_title">Nothing on your radar</string>
+    <string name="empty_state_desc">Create your first reminder and it will flash on top of whatever app you are using.</string>
 
-    <string name="permission_banner_title">Enable On-Top Alerts</string>
-    <string name="permission_overlay_desc">Allow "Display over other apps" so reminders flash on top of every app.</string>
+    <string name="permission_banner_title">Finish setup</string>
+    <string name="perm_overlay_title">Allow on-top flashing</string>
+    <string name="perm_notif_title">Allow notifications</string>
+    <string name="perm_alarm_title">Allow exact alarms</string>
+    <string name="permission_overlay_desc">Allow “Display over other apps” so reminders can flash on top of every app.</string>
     <string name="permission_notif_desc">Allow notifications for alarm delivery on Android 13+.</string>
     <string name="permission_alarm_desc">Allow exact alarms so reminders ring right on time.</string>
     <string name="grant_btn">Enable</string>
 
     <string name="edit_reminder">Edit Reminder</string>
-    <string name="new_reminder">Add a Reminder</string>
+    <string name="new_reminder">New Reminder</string>
+    <string name="form_kicker">FLASH + SOUND, ON YOUR SCHEDULE</string>
     <string name="label_name">Reminder Name</string>
-    <string name="hint_name">e.g. Take Medicine, Call Mom, Meeting</string>
+    <string name="hint_name">e.g. Take medicine, call mom, stand-up meeting</string>
     <string name="label_date_time">Date &amp; Time</string>
     <string name="quick_10m">In 10 min</string>
     <string name="quick_today">Today</string>
     <string name="quick_tomorrow">Tomorrow</string>
     <string name="label_flash_color">Flash Color</string>
-    <string name="preview_flash">Preview Flash</string>
-    <string name="label_beep_sound">Beep / Notification Sound</string>
+    <string name="preview_flash">Try it</string>
+    <string name="label_beep_sound">Sound &amp; Feedback</string>
     <string name="choose_sound">Change Sound</string>
     <string name="label_vibrate">Vibrate with beep</string>
-    <string name="save_reminder">Save &amp; Turn On Reminder</string>
+    <string name="save_reminder">Save &amp; Turn On</string>
+
+    <string name="preview_live">LIVE PREVIEW</string>
+    <string name="preview_default_title">Your reminder title</string>
+    <string name="form_hint_save">We will flash this on top of any app when it is time.</string>
 
     <string name="alert_badge">REMINDER</string>
     <string name="dismiss_btn">DISMISS</string>

@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -22,12 +23,15 @@ import android.widget.LinearLayout
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.widget.doAfterTextChanged
 import com.flashremind.app.R
 import com.flashremind.app.alarm.ReminderScheduler
 import com.flashremind.app.alert.ReminderAlertActivity
 import com.flashremind.app.audio.BeepPlayer
 import com.flashremind.app.data.Reminder
 import com.flashremind.app.data.ReminderDbHelper
+import com.flashremind.app.util.EdgeToEdge
+import com.flashremind.app.util.SafeArea
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -44,6 +48,10 @@ class AddEditReminderActivity : Activity() {
     private lateinit var vibrateSwitch: Switch
     private lateinit var colorRow1: LinearLayout
     private lateinit var colorRow2: LinearLayout
+    private lateinit var previewTitle: TextView
+    private lateinit var previewTime: TextView
+    private lateinit var previewDot: View
+    private lateinit var previewAccent: View
 
     private var editingReminderId: Long = -1L
     private var selectedCal: Calendar = Calendar.getInstance().apply {
@@ -61,7 +69,26 @@ class AddEditReminderActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        EdgeToEdge.setup(this, darkStatusBar = false, darkNavigationBar = true)
         setContentView(R.layout.activity_add_edit_reminder)
+
+        SafeArea.apply(
+            findViewById(R.id.form_top_bar),
+            baseLeftDp = 10f,
+            baseTopDp = 12f,
+            baseRightDp = 18f,
+            baseBottomDp = 12f,
+            applyBottom = false
+        )
+        SafeArea.apply(
+            findViewById(R.id.save_bar),
+            baseLeftDp = 16f,
+            baseTopDp = 14f,
+            baseRightDp = 16f,
+            baseBottomDp = 16f,
+            applyTop = false,
+            includeIme = true
+        )
 
         db = ReminderDbHelper.getInstance(this)
         previewPlayer = BeepPlayer(this)
@@ -73,6 +100,10 @@ class AddEditReminderActivity : Activity() {
         vibrateSwitch = findViewById(R.id.switch_vibrate)
         colorRow1 = findViewById(R.id.color_row_1)
         colorRow2 = findViewById(R.id.color_row_2)
+        previewTitle = findViewById(R.id.form_preview_title)
+        previewTime = findViewById(R.id.form_preview_time)
+        previewDot = findViewById(R.id.form_preview_dot)
+        previewAccent = findViewById(R.id.form_preview_accent)
 
         findViewById<ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
@@ -94,6 +125,14 @@ class AddEditReminderActivity : Activity() {
                     existing.nextOccurrenceMillis(now)
                 }
             }
+        }
+
+        previewTitle.text = nameInput.text.toString().trim()
+            .ifEmpty { getString(R.string.preview_default_title) }
+        nameInput.doAfterTextChanged { editable ->
+            previewTitle.text = editable?.toString()?.trim()
+                .orEmpty()
+                .ifEmpty { getString(R.string.preview_default_title) }
         }
 
         setupQuickChips()
@@ -228,12 +267,15 @@ class AddEditReminderActivity : Activity() {
                 shape = GradientDrawable.OVAL
                 setColor(color)
                 if (isSelected) {
-                    setStroke(strokeSelected, Color.parseColor("#111827"))
+                    setStroke(strokeSelected, Color.parseColor("#2563EB"))
                 }
             }
             view.background = bg
             view.text = if (isSelected) "✓" else ""
         }
+
+        previewDot.backgroundTintList = ColorStateList.valueOf(selectedColor)
+        previewAccent.backgroundTintList = ColorStateList.valueOf(selectedColor)
     }
 
     private fun setupSoundControls() {
@@ -386,6 +428,7 @@ class AddEditReminderActivity : Activity() {
             isSameDay(selectedCal, tomorrow) -> "Tomorrow"
             else -> SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(selectedCal.time)
         }
+        previewTime.text = "${dateText.text} • ${timeText.text}"
     }
 
     private fun saveReminder() {

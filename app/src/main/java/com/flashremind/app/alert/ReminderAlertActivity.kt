@@ -20,6 +20,8 @@ import androidx.core.content.ContextCompat
 import com.flashremind.app.R
 import com.flashremind.app.audio.BeepPlayer
 import com.flashremind.app.data.Reminder
+import com.flashremind.app.util.EdgeToEdge
+import com.flashremind.app.util.SafeArea
 
 class ReminderAlertActivity : Activity() {
 
@@ -35,8 +37,17 @@ class ReminderAlertActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        EdgeToEdge.setup(this, darkStatusBar = false, darkNavigationBar = false)
         enableLockScreenWake()
         setContentView(R.layout.layout_alert_overlay)
+
+        SafeArea.apply(
+            findViewById(R.id.alert_flash_root),
+            baseLeftDp = 20f,
+            baseTopDp = 20f,
+            baseRightDp = 20f,
+            baseBottomDp = 20f
+        )
 
         isPreviewOnly = intent.getBooleanExtra(EXTRA_PREVIEW_ONLY, false)
         val title = intent.getStringExtra(ReminderAlertService.EXTRA_TITLE) ?: getString(R.string.alert_badge)

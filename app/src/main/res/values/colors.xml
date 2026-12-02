@@ -1,16 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_page">#F4F6FA</color>
+    <!-- Base surfaces -->
+    <color name="bg_page">#F3F5FB</color>
     <color name="bg_card">#FFFFFF</color>
-    <color name="border_subtle">#E4E8F0</color>
-    <color name="text_primary">#111827</color>
-    <color name="text_secondary">#6B7280</color>
+    <color name="surface_muted">#EDF1F8</color>
+    <color name="border_subtle">#E4E8F2</color>
+
+    <!-- Text -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_tertiary">#94A3B8</color>
+
+    <!-- Brand accents -->
     <color name="accent_blue">#2563EB</color>
     <color name="accent_blue_dark">#1D4ED8</color>
-    <color name="accent_blue_soft">#EFF6FF</color>
-    <color name="warning_bg">#FEF3C7</color>
+    <color name="accent_blue_soft">#EEF4FF</color>
+    <color name="accent_cyan">#22D3EE</color>
+    <color name="accent_violet">#8B5CF6</color>
+
+    <!-- Dark hero palette -->
+    <color name="hero_navy">#0B1020</color>
+    <color name="hero_indigo">#16225C</color>
+    <color name="hero_violet">#241B52</color>
+    <color name="hero_text">#F8FAFC</color>
+    <color name="hero_text_muted">#A9B7D6</color>
+    <color name="hero_chip_text">#DCE7FF</color>
+
+    <!-- Glass / translucent layers -->
+    <color name="glass_white">#1AFFFFFF</color>
+    <color name="glass_strong">#2EFFFFFF</color>
+    <color name="glass_border">#33FFFFFF</color>
+
+    <!-- Semantic -->
+    <color name="warning_bg">#FFF7E6</color>
     <color name="warning_border">#F59E0B</color>
     <color name="warning_text">#92400E</color>
+    <color name="warning_deep">#7C2D12</color>
     <color name="danger_red">#DC2626</color>
+    <color name="danger_soft">#FEE2E2</color>
     <color name="success_green">#16A34A</color>
+    <color name="success_soft">#DCFCE7</color>
 </resources>

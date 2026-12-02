@@ -34,6 +34,7 @@ import com.flashremind.app.alarm.ReminderScheduler
 import com.flashremind.app.audio.BeepPlayer
 import com.flashremind.app.data.Reminder
 import com.flashremind.app.data.ReminderDbHelper
+import com.flashremind.app.util.SafeArea
 import java.util.Calendar
 
 class ReminderAlertService : Service() {
@@ -124,6 +125,14 @@ class ReminderAlertService : Service() {
         val windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         val themedContext = ContextThemeWrapper(this, R.style.AlertTheme)
         val view = LayoutInflater.from(themedContext).inflate(R.layout.layout_alert_overlay, null)
+
+        SafeArea.apply(
+            view.findViewById(R.id.alert_flash_root),
+            baseLeftDp = 20f,
+            baseTopDp = 20f,
+            baseRightDp = 20f,
+            baseBottomDp = 20f
+        )
 
         val root = view.findViewById<View>(R.id.alert_flash_root)
         val badgeText = view.findViewById<TextView>(R.id.alert_badge_text)
