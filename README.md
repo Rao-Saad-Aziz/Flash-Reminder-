@@ -26,7 +26,7 @@ A super lightweight native Android reminder app built in Kotlin with zero heavy 
 - **Ultra-Small APK**: native Android SDK + `core-ktx` + `recyclerview` + R8 shrinking (no Compose, Flutter or Room bloat).
 
 ## Install
-Download `FlashRemind-1.1.0.apk` from the repository root and install it on an Android 6.0+ device. Allow "Display over other apps", notifications, and exact alarms when prompted so reminders can flash on top of any app.
+Download `FlashRemind-1.1.0.apk` from the repository root and install it on an Android 5.0+ device (Android 6.0+ recommended). Allow "Display over other apps", notifications, and exact alarms when prompted so reminders can flash on top of any app.
 
 ## Build
 ```bash
